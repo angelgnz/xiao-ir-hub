@@ -4,273 +4,348 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>XIAO IR Hub — Miniportal</title>
+  <title>Controles · XIAO IR Hub</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+  <a href="#mainContent" class="skip-link">Saltar al contenido</a>
+
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
         <span class="brand-dot" id="statusDot" aria-hidden="true"></span>
-        <div>
+        <div class="brand-text">
           <h1>XIAO IR Hub</h1>
           <p class="subtitle" id="headerSubtitle">Conectando con ESP32C3...</p>
         </div>
       </div>
-      <div class="badges">
+      <div class="header-meta">
+        <div class="ir-transceiver" id="irTransceiver" aria-label="Actividad infrarroja">
+          <span class="ir-pin" id="ledRx" title="Receptor IR en D2 (GPIO4)"><span class="led" aria-hidden="true"></span>RX D2</span>
+          <span class="ir-pin" id="ledTx" title="Emisor IR en D10 (GPIO10)"><span class="led" aria-hidden="true"></span>TX D10</span>
+        </div>
         <span class="badge" id="badgeWifi">WiFi</span>
-        <span class="badge" id="badgeMqtt">MQTT</span>
+        <span class="badge badge-mqtt" id="badgeMqtt">MQTT</span>
         <button type="button" class="btn secondary small hidden" id="btnLogout">Salir</button>
       </div>
     </div>
-    <nav class="tabs" id="mainTabs" aria-label="Navegación principal">
-      <button type="button" class="tab active" data-tab="remotes">Controles</button>
-      <button type="button" class="tab" data-tab="learn">Aprender IR</button>
-      <button type="button" class="tab" data-tab="library">Librería</button>
-      <button type="button" class="tab" data-tab="settings">Ajustes</button>
+    <nav class="tabs" id="mainTabs" aria-label="Principal">
+      <a class="tab" href="#remotes" data-tab="remotes" aria-current="page">Controles</a>
+      <a class="tab" href="#learn" data-tab="learn">Aprender</a>
+      <a class="tab" href="#library" data-tab="library">Librería</a>
+      <a class="tab" href="#settings" data-tab="settings">Ajustes</a>
     </nav>
   </header>
 
-  <section id="loginView" class="login-wrap hidden">
-    <form id="loginForm" class="card login-card">
-      <h2>Acceso al XIAO IR Hub</h2>
-      <p class="muted">Este portal está protegido con contraseña.</p>
-      <div class="form-grid single" style="margin-top: 0.9rem;">
-        <label>Contraseña del portal
-          <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Ingresa tu contraseña">
-        </label>
-      </div>
-      <p id="loginError" class="login-error hidden" role="alert"></p>
-      <div class="actions-row" style="margin-top: 1rem;">
-        <button type="submit" class="btn primary" style="width: 100%;">Entrar</button>
-      </div>
-    </form>
-  </section>
-
-  <main class="container" id="mainContent">
-    <!-- TAB: CONTROLES -->
-    <section id="tab-remotes" class="panel active">
-      <div class="panel-header">
-        <h2>Mis Controles</h2>
-        <div class="actions-row">
-          <button type="button" class="btn secondary" id="btnExportRemotes">Exportar</button>
-          <button type="button" class="btn primary" id="btnNewRemote">+ Nuevo control</button>
-        </div>
-      </div>
-
-      <div id="remotesEmpty" class="empty-card hidden">
-        <h3>No hay controles guardados</h3>
-        <p>Importa un control desde la <strong>Librería</strong> o crea uno nuevo y enséñale tus botones con el receptor IR (D2 / GPIO4).</p>
-        <div class="actions-row">
-          <button type="button" class="btn primary" id="btnGoLibrary">Explorar Librería</button>
-          <button type="button" class="btn secondary" id="btnGoLearn">Aprender código IR</button>
-        </div>
-      </div>
-
-      <div id="remotesGrid" class="cards-grid"></div>
-
-      <article id="remoteDetailCard" class="detail-card hidden">
-        <div class="detail-header">
-          <div>
-            <button type="button" class="btn ghost small" id="btnBackToRemotes">&larr; Volver</button>
-            <h3 id="detailTitle">Control</h3>
-            <p class="muted" id="detailMeta"></p>
-          </div>
-          <div class="actions-row">
-            <button type="button" class="btn secondary small" id="btnAddBtnLearn">+ Aprender botón</button>
-            <button type="button" class="btn danger small" id="btnDeleteRemote">Eliminar</button>
+  <main class="container" id="mainContent" tabindex="-1">
+    <section id="loginView" class="login-wrap hidden" aria-labelledby="loginHeading">
+      <form id="loginForm" class="card login-card">
+        <h2 id="loginHeading">Acceso al XIAO IR Hub</h2>
+        <p class="muted">Este portal está protegido con contraseña.</p>
+        <div class="form-grid single form-actions-bar">
+          <div class="field">
+            <label for="loginPassword">Contraseña del portal</label>
+            <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Ingresa tu contraseña">
           </div>
         </div>
-
-        <div id="detailButtonsGrid" class="remote-pad"></div>
-
-        <div id="detailAcPanel" class="ac-panel hidden">
-          <div class="ac-display">
-            <span class="ac-temp"><span id="acTempValue">24</span>&deg;C</span>
-            <span class="ac-status" id="acStatusLabel">Apagado</span>
-          </div>
-          <div class="ac-temp-controls">
-            <button type="button" class="btn secondary" id="acTempDown">- 1&deg;C</button>
-            <button type="button" class="btn primary" id="acPowerBtn">Encender / Apagar</button>
-            <button type="button" class="btn secondary" id="acTempUp">+ 1&deg;C</button>
-          </div>
-          <div class="form-grid">
-            <label>Modo
-              <select id="acModeSelect">
-                <option value="cool">Frío (Cool)</option>
-                <option value="heat">Calor (Heat)</option>
-                <option value="auto">Auto</option>
-                <option value="dry">Deshumidificar (Dry)</option>
-                <option value="fan_only">Solo ventilador</option>
-              </select>
-            </label>
-            <label>Ventilador
-              <select id="acFanSelect">
-                <option value="auto">Auto</option>
-                <option value="low">Bajo</option>
-                <option value="medium">Medio</option>
-                <option value="high">Alto</option>
-              </select>
-            </label>
-          </div>
-          <div class="actions-row" style="margin-top: 0.75rem;">
-            <label class="checkbox-inline">
-              <input type="checkbox" id="acSwingVCheck"> Oscilación vertical (Swing)
-            </label>
-            <button type="button" class="btn primary" id="acSendBtn">Aplicar y enviar IR</button>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <!-- TAB: APRENDER IR -->
-    <section id="tab-learn" class="panel hidden">
-      <div class="panel-header">
-        <h2>Aprendizaje IR (D2 / GPIO4)</h2>
-        <div class="actions-row">
-          <button type="button" class="btn primary" id="btnStartLearn">Escuchar IR (15s)</button>
-          <button type="button" class="btn secondary hidden" id="btnStopLearn">Detener</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <p id="learnStatusText" class="status-banner">Presiona "Escuchar IR" y apunta tu control remoto hacia el receptor IR del XIAO ESP32C3.</p>
-        <div id="capturedResult" class="captured-box hidden">
-          <h3>Última señal capturada</h3>
-          <dl class="kv-list" id="capturedMetaList"></dl>
-          <div class="actions-row">
-            <button type="button" class="btn secondary" id="btnTestCaptured">Probar emisión (D10)</button>
-            <button type="button" class="btn primary" id="btnSaveCaptured">Guardar en control</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="card" style="margin-top: 1rem;">
-        <h3>Envío manual rápido</h3>
-        <form id="manualIrForm" class="form-grid">
-          <label>Protocolo
-            <select id="manualProto">
-              <option value="NEC">NEC</option>
-              <option value="SAMSUNG">SAMSUNG</option>
-              <option value="SONY">SONY</option>
-              <option value="RC5">RC5</option>
-              <option value="RC6">RC6</option>
-              <option value="LG">LG</option>
-              <option value="PANASONIC">PANASONIC</option>
-            </select>
-          </label>
-          <label>Valor Hex
-            <input type="text" id="manualHex" placeholder="0xE0E040BF" required>
-          </label>
-          <label>Bits
-            <input type="number" id="manualBits" value="32" min="8" max="64" required>
-          </label>
-          <div class="form-actions">
-            <button type="submit" class="btn primary">Emitir señal</button>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- TAB: LIBRERÍA -->
-    <section id="tab-library" class="panel hidden">
-      <div class="panel-header">
-        <h2>Librería de Controles</h2>
-        <div class="actions-row">
-          <input type="search" id="librarySearch" placeholder="Buscar marca o tipo..." aria-label="Buscar en librería">
-        </div>
-      </div>
-      <div class="filter-chips" id="libraryFilters">
-        <button type="button" class="chip active" data-filter="all">Todos</button>
-        <button type="button" class="chip" data-filter="tv">TV</button>
-        <button type="button" class="chip" data-filter="ac">Aires / Minisplit</button>
-        <button type="button" class="chip" data-filter="led">Tiras LED</button>
-        <button type="button" class="chip" data-filter="audio">Audio</button>
-      </div>
-      <div id="libraryGrid" class="cards-grid"></div>
-    </section>
-
-    <!-- TAB: AJUSTES -->
-    <section id="tab-settings" class="panel hidden">
-      <div class="panel-header">
-        <h2>Ajustes del Hub</h2>
-        <div class="actions-row">
-          <button type="button" class="btn secondary" id="btnRediscoverHa">Republicar HA</button>
-          <button type="button" class="btn danger" id="btnRebootDevice">Reiniciar ESP32</button>
-        </div>
-      </div>
-
-      <div class="card" style="margin-bottom: 1rem;">
-        <h3>Hardware y Red</h3>
-        <dl class="kv-list" id="hardwareInfoList"></dl>
-      </div>
-
-      <form id="configForm" class="card">
-        <h3>WiFi, Emisor IR y Home Assistant (MQTT)</h3>
-        <div class="form-grid">
-          <label>SSID WiFi
-            <input type="text" id="cfgWifiSsid" placeholder="Nombre de tu red WiFi">
-          </label>
-          <label>Contraseña WiFi
-            <input type="password" id="cfgWifiPass" placeholder="Dejar vacío para conservar">
-          </label>
-          <label>Hostname mDNS (.local)
-            <input type="text" id="cfgHostname" placeholder="xiao-ir">
-          </label>
-          <label class="checkbox-inline">
-            <input type="checkbox" id="cfgIrInverted"> Emisor IR invertido (activo en BAJO / PNP)
-          </label>
-        </div>
-
-        <hr class="divider">
-
-        <div class="form-grid">
-          <label class="checkbox-inline">
-            <input type="checkbox" id="cfgMqttEnabled"> Habilitar MQTT (Home Assistant)
-          </label>
-          <label class="checkbox-inline">
-            <input type="checkbox" id="cfgHaDiscovery"> Home Assistant Auto-Discovery
-          </label>
-          <label>Host Broker MQTT
-            <input type="text" id="cfgMqttHost" placeholder="192.168.1.50">
-          </label>
-          <label>Puerto MQTT
-            <input type="number" id="cfgMqttPort" value="1883" min="1" max="65535">
-          </label>
-          <label>Usuario MQTT
-            <input type="text" id="cfgMqttUser" placeholder="Opcional">
-          </label>
-          <label>Contraseña MQTT
-            <input type="password" id="cfgMqttPass" placeholder="Dejar vacío para conservar">
-          </label>
-          <label>Prefijo de Topics
-            <input type="text" id="cfgMqttPrefix" placeholder="xiao_ir">
-          </label>
-        </div>
-
-        <hr class="divider">
-
-        <h3>Seguridad del Portal y AP</h3>
-        <div class="form-grid">
-          <label class="checkbox-inline">
-            <input type="checkbox" id="cfgPortalAuth"> Proteger portal web, API y OTA con contraseña
-          </label>
-          <label>Contraseña del portal
-            <input type="password" id="cfgPortalPass" autocomplete="new-password" placeholder="Nueva contraseña (o dejar vacío)">
-          </label>
-          <label>Contraseña del AP XIAO-IR-Setup (mín. 8 caracteres)
-            <input type="password" id="cfgApPass" autocomplete="new-password" placeholder="Opcional (mín. 8 caracteres)">
-          </label>
-          <label class="checkbox-inline">
-            <input type="checkbox" id="cfgClearApPass"> Quitar contraseña del AP (dejar abierto)
-          </label>
-        </div>
-
-        <div class="actions-row" style="margin-top: 1rem;">
-          <button type="submit" class="btn primary">Guardar configuración</button>
+        <p id="loginError" class="login-error hidden" role="alert"></p>
+        <div class="actions-row form-actions-bar">
+          <button type="submit" class="btn primary full-width">Entrar al portal</button>
         </div>
       </form>
     </section>
+
+    <div id="portalViews">
+      <div id="loadingView" class="status-card" role="status" aria-live="polite">
+        <h2>Cargando controles...</h2>
+        <p class="muted">Consultando estado y controles guardados en el ESP32C3.</p>
+      </div>
+
+      <div id="errorView" class="status-card error-state hidden" role="alert">
+        <h2>No se pudo conectar con el hub</h2>
+        <p id="errorMessage" class="muted">Verifica que estés en la misma red WiFi o conectado al punto de acceso XIAO-IR-Setup.</p>
+        <div class="actions-row">
+          <button type="button" class="btn primary" id="btnRetryInit">Reintentar conexión</button>
+        </div>
+      </div>
+
+      <!-- TAB: CONTROLES -->
+      <section id="tab-remotes" class="panel hidden" aria-labelledby="remotesHeading">
+        <div id="remotesListHeader" class="panel-header">
+          <h2 id="remotesHeading">Mis Controles</h2>
+          <div class="actions-row">
+            <button type="button" class="btn secondary" id="btnExportRemotes">Exportar JSON</button>
+            <button type="button" class="btn primary" id="btnNewRemote">+ Nuevo control</button>
+          </div>
+        </div>
+
+        <div id="remotesEmpty" class="empty-card hidden">
+          <h3>No hay controles guardados</h3>
+          <p class="muted">Importa un preset desde <strong>Librería</strong> o crea uno nuevo y captura sus botones con el receptor IR (D2 / GPIO4).</p>
+          <div class="actions-row">
+            <a href="#library" class="btn primary" id="btnGoLibrary">Explorar Librería</a>
+            <a href="#learn" class="btn secondary" id="btnGoLearn">Aprender código IR</a>
+          </div>
+        </div>
+
+        <div id="remotesGrid" class="remotes-list"></div>
+
+        <article id="remoteDetailCard" class="detail-card hidden" aria-labelledby="detailTitle">
+          <div class="detail-header">
+            <div class="detail-title-group">
+              <a class="btn ghost small" id="btnBackToRemotes" href="#remotes">&larr; Controles</a>
+              <h2 id="detailTitle">Control</h2>
+              <p class="muted" id="detailMeta"></p>
+            </div>
+            <div class="actions-row">
+              <button type="button" class="btn secondary small" id="btnAddBtnLearn">+ Aprender botón</button>
+              <button type="button" class="btn secondary small" id="btnEditButtons" aria-pressed="false">Editar botones</button>
+            </div>
+          </div>
+
+          <p id="editModeHint" class="status-banner detail-edit-hint hidden">Modo edición activo: usa el botón rojo junto a cada tecla para eliminarla.</p>
+
+          <div id="detailButtonsGrid" class="remote-pad"></div>
+
+          <div id="detailAcPanel" class="ac-panel hidden">
+            <div class="ac-display" id="acDisplay">
+              <span class="ac-temp"><span id="acTempValue">24</span>&deg;C</span>
+              <span class="ac-status" id="acStatusLabel">Apagado</span>
+            </div>
+            <div class="ac-temp-controls">
+              <button type="button" class="btn secondary" id="acTempDown" aria-label="Bajar un grado">-1&deg;C</button>
+              <button type="button" class="btn primary" id="acPowerBtn" aria-pressed="false">Encender</button>
+              <button type="button" class="btn secondary" id="acTempUp" aria-label="Subir un grado">+1&deg;C</button>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="acModeSelect">Modo</label>
+                <select id="acModeSelect">
+                  <option value="cool">Frío (Cool)</option>
+                  <option value="heat">Calor (Heat)</option>
+                  <option value="auto">Auto</option>
+                  <option value="dry">Deshumidificar (Dry)</option>
+                  <option value="fan_only">Solo ventilador</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="acFanSelect">Ventilador</label>
+                <select id="acFanSelect">
+                  <option value="auto">Auto</option>
+                  <option value="low">Bajo</option>
+                  <option value="medium">Medio</option>
+                  <option value="high">Alto</option>
+                </select>
+              </div>
+            </div>
+            <div class="checkbox-stack">
+              <label class="checkbox-inline" for="acSwingVCheck">
+                <input type="checkbox" id="acSwingVCheck"> Oscilación vertical (Swing)
+              </label>
+            </div>
+            <div class="actions-row form-actions-bar">
+              <button type="button" class="btn primary" id="acSendBtn">Aplicar y enviar IR</button>
+            </div>
+          </div>
+
+          <div class="detail-footer">
+            <button type="button" class="btn danger small" id="btnDeleteRemote">Eliminar control</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB: APRENDER IR -->
+      <section id="tab-learn" class="panel hidden" aria-labelledby="learnHeading">
+        <div class="panel-header">
+          <h2 id="learnHeading">Aprendizaje IR (D2 / GPIO4)</h2>
+          <div class="actions-row">
+            <button type="button" class="btn primary" id="btnStartLearn">Escuchar IR (15s)</button>
+            <button type="button" class="btn secondary hidden" id="btnStopLearn">Detener escucha</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <p id="learnStatusText" class="status-banner" role="status" aria-live="polite">Presiona «Escuchar IR» y apunta tu control remoto físico hacia el receptor IR del XIAO ESP32C3.</p>
+          <div id="capturedResult" class="captured-box hidden">
+            <h3>Última señal capturada</h3>
+            <dl class="kv-list" id="capturedMetaList"></dl>
+            <div class="actions-row">
+              <button type="button" class="btn secondary" id="btnTestCaptured">Probar emisión (D10)</button>
+              <button type="button" class="btn primary" id="btnSaveCaptured">Guardar en control</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-spaced">
+          <h3>Envío manual rápido</h3>
+          <form id="manualIrForm" class="form-grid">
+            <div class="field">
+              <label for="manualProto">Protocolo</label>
+              <select id="manualProto">
+                <option value="NEC">NEC</option>
+                <option value="SAMSUNG">SAMSUNG</option>
+                <option value="SONY">SONY</option>
+                <option value="RC5">RC5</option>
+                <option value="RC6">RC6</option>
+                <option value="LG">LG</option>
+                <option value="PANASONIC">PANASONIC</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="manualHex">Valor Hex</label>
+              <input type="text" id="manualHex" placeholder="0xE0E040BF" required autocorrect="off" autocapitalize="none" spellcheck="false">
+            </div>
+            <div class="field">
+              <label for="manualBits">Bits</label>
+              <input type="number" id="manualBits" value="32" min="8" max="64" inputmode="numeric" required>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn primary" id="btnManualSend">Emitir señal</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB: LIBRERÍA -->
+      <section id="tab-library" class="panel hidden" aria-labelledby="libraryHeading">
+        <div class="panel-header">
+          <h2 id="libraryHeading">Librería de Controles</h2>
+        </div>
+
+        <search class="library-search-wrap" aria-label="Filtrar librería de controles">
+          <div class="library-controls">
+            <div class="library-search-box field">
+              <label for="librarySearch" class="visually-hidden">Buscar marca o tipo</label>
+              <input type="search" id="librarySearch" placeholder="Buscar marca o tipo..." autocomplete="off">
+            </div>
+            <div class="filter-chips" id="libraryFilters" role="group" aria-label="Categoría">
+              <button type="button" class="chip" data-filter="all" aria-pressed="true">Todos</button>
+              <button type="button" class="chip" data-filter="tv" aria-pressed="false">TV</button>
+              <button type="button" class="chip" data-filter="ac" aria-pressed="false">Aires / Minisplit</button>
+              <button type="button" class="chip" data-filter="led" aria-pressed="false">Tiras LED</button>
+              <button type="button" class="chip" data-filter="audio" aria-pressed="false">Audio</button>
+            </div>
+          </div>
+        </search>
+
+        <div id="libraryEmpty" class="empty-card hidden">
+          <h3>Sin coincidencias en la librería</h3>
+          <p class="muted">No hay controles que coincidan con el filtro o búsqueda actual.</p>
+          <div class="actions-row">
+            <button type="button" class="btn secondary" id="btnClearLibrarySearch">Mostrar todos</button>
+          </div>
+        </div>
+
+        <div id="libraryGrid" class="library-grid"></div>
+      </section>
+
+      <!-- TAB: AJUSTES -->
+      <section id="tab-settings" class="panel hidden" aria-labelledby="settingsHeading">
+        <div class="panel-header">
+          <h2 id="settingsHeading">Ajustes del Hub</h2>
+          <div class="actions-row">
+            <button type="button" class="btn secondary" id="btnRediscoverHa">Republicar HA</button>
+            <button type="button" class="btn danger" id="btnRebootDevice">Reiniciar ESP32</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Hardware y Red</h3>
+          <dl class="kv-list kv-grid" id="hardwareInfoList"></dl>
+        </div>
+
+        <form id="configForm" class="card card-spaced">
+          <fieldset class="settings-group">
+            <legend>WiFi y Emisor IR</legend>
+            <div class="form-grid">
+              <div class="field">
+                <label for="cfgWifiSsid">SSID WiFi</label>
+                <input type="text" id="cfgWifiSsid" placeholder="Nombre de tu red WiFi" autocorrect="off" autocapitalize="none" spellcheck="false">
+              </div>
+              <div class="field">
+                <label for="cfgWifiPass">Contraseña WiFi</label>
+                <input type="password" id="cfgWifiPass" autocomplete="off" aria-describedby="cfgWifiPassHint">
+                <p id="cfgWifiPassHint" class="field-hint">Deja el campo vacío para conservar la contraseña actual.</p>
+              </div>
+              <div class="field">
+                <label for="cfgHostname">Hostname mDNS (.local)</label>
+                <input type="text" id="cfgHostname" placeholder="xiao-ir" autocorrect="off" autocapitalize="none" spellcheck="false">
+              </div>
+            </div>
+            <div class="checkbox-stack">
+              <label class="checkbox-inline" for="cfgIrInverted">
+                <input type="checkbox" id="cfgIrInverted"> Emisor IR invertido (activo en BAJO / transistor PNP)
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="settings-group">
+            <legend>Home Assistant (MQTT)</legend>
+            <div class="checkbox-stack" style="margin-top: 0; margin-bottom: 0.85rem;">
+              <label class="checkbox-inline" for="cfgMqttEnabled">
+                <input type="checkbox" id="cfgMqttEnabled"> Habilitar MQTT (Home Assistant)
+              </label>
+              <label class="checkbox-inline" for="cfgHaDiscovery">
+                <input type="checkbox" id="cfgHaDiscovery"> Home Assistant Auto-Discovery
+              </label>
+            </div>
+            <div class="form-grid form-grid-mqtt">
+              <div class="field field-span-2">
+                <label for="cfgMqttHost">Host Broker MQTT</label>
+                <input type="text" id="cfgMqttHost" placeholder="192.168.1.50" autocorrect="off" autocapitalize="none" spellcheck="false">
+              </div>
+              <div class="field">
+                <label for="cfgMqttPort">Puerto MQTT</label>
+                <input type="number" id="cfgMqttPort" value="1883" min="1" max="65535" inputmode="numeric">
+              </div>
+              <div class="field">
+                <label for="cfgMqttUser">Usuario MQTT</label>
+                <input type="text" id="cfgMqttUser" placeholder="Opcional" autocorrect="off" autocapitalize="none" spellcheck="false">
+              </div>
+              <div class="field">
+                <label for="cfgMqttPass">Contraseña MQTT</label>
+                <input type="password" id="cfgMqttPass" autocomplete="off" aria-describedby="cfgMqttPassHint">
+                <p id="cfgMqttPassHint" class="field-hint">Deja vacío para conservar la contraseña actual.</p>
+              </div>
+              <div class="field">
+                <label for="cfgMqttPrefix">Prefijo de Topics</label>
+                <input type="text" id="cfgMqttPrefix" placeholder="xiao_ir" autocorrect="off" autocapitalize="none" spellcheck="false">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="settings-group">
+            <legend>Seguridad del Portal y AP</legend>
+            <div class="checkbox-stack" style="margin-top: 0; margin-bottom: 0.85rem;">
+              <label class="checkbox-inline" for="cfgPortalAuth">
+                <input type="checkbox" id="cfgPortalAuth"> Proteger portal web, API y OTA con contraseña
+              </label>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="cfgPortalPass">Contraseña del portal</label>
+                <input type="password" id="cfgPortalPass" autocomplete="new-password" aria-describedby="cfgPortalPassHint">
+                <p id="cfgPortalPassHint" class="field-hint">Define una nueva contraseña o deja vacío para conservar.</p>
+              </div>
+              <div class="field">
+                <label for="cfgApPass">Contraseña del AP XIAO-IR-Setup</label>
+                <input type="password" id="cfgApPass" autocomplete="new-password" aria-describedby="cfgApPassHint">
+                <p id="cfgApPassHint" class="field-hint">Opcional, mínimo 8 caracteres.</p>
+              </div>
+            </div>
+            <div class="checkbox-stack">
+              <label class="checkbox-inline" for="cfgClearApPass">
+                <input type="checkbox" id="cfgClearApPass"> Quitar contraseña del AP (dejar abierto)
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="actions-row form-actions-bar">
+            <button type="submit" class="btn primary" id="btnSaveConfig">Guardar configuración</button>
+          </div>
+        </form>
+      </section>
+    </div>
   </main>
 
   <!-- DIALOG: NUEVO CONTROL -->
@@ -278,10 +353,12 @@
     <form id="newRemoteForm" method="dialog">
       <h1 id="newRemoteTitle">Nuevo Control</h1>
       <div class="form-grid single">
-        <label>Nombre del control
+        <div class="field">
+          <label for="newRemoteName">Nombre del control</label>
           <input type="text" id="newRemoteName" required placeholder="Ej. TV Sala" autofocus>
-        </label>
-        <label>Tipo
+        </div>
+        <div class="field">
+          <label for="newRemoteType">Tipo de equipo</label>
           <select id="newRemoteType">
             <option value="tv">TV</option>
             <option value="audio">Audio / Barra</option>
@@ -289,11 +366,13 @@
             <option value="ac">Aire Acondicionado</option>
             <option value="custom">Personalizado</option>
           </select>
-        </label>
-        <label>Marca (opcional)
+        </div>
+        <div class="field">
+          <label for="newRemoteBrand">Marca (opcional)</label>
           <input type="text" id="newRemoteBrand" placeholder="Samsung, LG, Mirage...">
-        </label>
-        <label id="newRemoteAcProtoWrap" class="hidden">Protocolo AC
+        </div>
+        <div class="field hidden" id="newRemoteAcProtoWrap">
+          <label for="newRemoteAcProto">Protocolo AC</label>
           <select id="newRemoteAcProto">
             <option value="MIDEA">MIDEA</option>
             <option value="DAIKIN">DAIKIN</option>
@@ -303,11 +382,11 @@
             <option value="COOLIX">COOLIX (Mirage / York)</option>
             <option value="MITSUBISHI_AC">MITSUBISHI_AC</option>
           </select>
-        </label>
+        </div>
       </div>
       <div class="dialog-actions">
         <button type="button" class="btn secondary" id="btnCancelNewRemote">Cancelar</button>
-        <button type="submit" class="btn primary">Crear</button>
+        <button type="submit" class="btn primary" id="btnSubmitNewRemote">Crear control</button>
       </div>
     </form>
   </dialog>
@@ -317,16 +396,18 @@
     <form id="saveBtnForm" method="dialog">
       <h1 id="saveBtnTitle">Guardar botón IR</h1>
       <div class="form-grid single">
-        <label>Control destino
+        <div class="field">
+          <label for="saveBtnRemoteSelect">Control destino</label>
           <select id="saveBtnRemoteSelect" required></select>
-        </label>
-        <label>Nombre del botón
+        </div>
+        <div class="field">
+          <label for="saveBtnLabel">Nombre del botón</label>
           <input type="text" id="saveBtnLabel" required placeholder="Ej. Encender, Vol +, HDMI 1" autofocus>
-        </label>
+        </div>
       </div>
       <div class="dialog-actions">
         <button type="button" class="btn secondary" id="btnCancelSaveBtn">Cancelar</button>
-        <button type="submit" class="btn primary">Guardar botón</button>
+        <button type="submit" class="btn primary" id="btnSubmitSaveBtn">Guardar botón</button>
       </div>
     </form>
   </dialog>
@@ -335,17 +416,28 @@
   <dialog id="quickLearnDialog" closedby="any" aria-labelledby="quickLearnTitle">
     <form id="quickLearnForm" method="dialog">
       <h1 id="quickLearnTitle">Aprender nuevo botón</h1>
-      <p id="quickLearnStatus" class="status-banner">Apunta el control al receptor IR (D2 / GPIO4) y presiona el botón físico...</p>
-      <div class="form-grid single">
-        <label>Nombre del botón
+      <p id="quickLearnStatus" class="status-banner" role="status" aria-live="polite">Apunta el control al receptor IR (D2 / GPIO4) y presiona el botón físico...</p>
+      <div class="form-grid single form-actions-bar">
+        <div class="field">
+          <label for="quickLearnLabel">Nombre del botón</label>
           <input type="text" id="quickLearnLabel" required placeholder="Ej. Silencio, Menú, Canal +" autofocus>
-        </label>
+        </div>
       </div>
       <div class="dialog-actions">
         <button type="button" class="btn secondary" id="btnCancelQuickLearn">Cancelar</button>
         <button type="submit" class="btn primary" id="btnConfirmQuickLearn" disabled>Guardar botón</button>
       </div>
     </form>
+  </dialog>
+
+  <!-- DIALOG: CONFIRMACIÓN DE ACCIÓN DESTRUCTIVA / DISRUPTIVA -->
+  <dialog id="confirmDialog" closedby="any" aria-labelledby="confirmTitle" aria-describedby="confirmDesc">
+    <h1 id="confirmTitle">Confirmar acción</h1>
+    <p id="confirmDesc" class="dialog-desc"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn secondary" id="confirmCancelBtn">Cancelar</button>
+      <button type="button" class="btn danger-solid" id="confirmOkBtn">Confirmar</button>
+    </div>
   </dialog>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
