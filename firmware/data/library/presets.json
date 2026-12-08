@@ -1,0 +1,207 @@
+{
+  "presets": [
+    {
+      "id": "samsung_tv",
+      "name": "TV Samsung",
+      "type": "tv",
+      "brand": "Samsung",
+      "icon": "tv",
+      "description": "Televisores Samsung Smart TV / Serie NU-TU-AU (protocolo SAMSUNG 32 bits)",
+      "buttons": [
+        { "id": "power", "label": "Power", "icon": "power_settings_new", "color": "#ef4444", "signal": { "mode": "protocol", "protocol": "SAMSUNG", "value": "0xE0E040BF", "bits": 32 } },
+        { "id": "source", "label": "Fuente", "icon": "input", "signal": { "mode": "protocol", "protocol": "SAMSUNG", "value": "0xE0E0807F", "bits": 32 } },
+        { "id": "home", "label": "Home", "icon": "home", "signal": { "mode": "protocol", "protocol": "SAMSUNG", "value": "0xE0E09E61", "bits": 32 } },
+        { "id": "menu", "label": "Menú", "icon": "menu", "signal": { "mode": "protocol", "protocol": "SAMSUNG", "value": "0xE0E058A7", "bits": 32 } },
+        { "id": "up", "label": "Arriba", "icon": "keyboard_arrow_up", "signal": { "mode": "protocol", "protocol": "SAMSUNG", "value": "0xE0E006F9", "bits": 32 } },
+        { "id": "down", "label": "Abajo", "icon": "keyboard_arrow_down", "signal": { "mode": "protocol", "protocol": "SAMSUNG", "value": "0xE0E08679", "bits": 32 } },
+        { "id": "left", "label": "Izquierda", "icon": "keyboard_arrow_left", "signal": { "mode": "protocol", "protocol": "SAMSUNG", "value": "0xE0E0A659", "bits": 32 } },
+        { "id": "right", "label": "Derecha", "icon": "keyboard_arrow_right", "signal": { "mode": "protocol", "protocol": "SAMSUNG", "value": "0xE0E046B9", "bits": 32 } },
+        { "id": "ok", "label": "OK", "icon": "check_circle", "signal": { "mode": "protocol", "protocol": "SAMSUNG", "value": "0xE0E016E9", "bits": 32 } },
+        { "id": "back", "label": "Atrás", "icon": "arrow_back", "signal": { "mode": "protocol", "protocol": "SAMSUNG", "value": "0xE0E01AE5", "bits": 32 } },
+        { "id": "vol_up", "label": "Vol +", "icon": "volume_up", "signal": { "mode": "protocol", "protocol": "SAMSUNG", "value": "0xE0E0E01F", "bits": 32 } },
+        { "id": "vol_down", "label": "Vol -", "icon": "volume_down", "signal": { "mode": "protocol", "protocol": "SAMSUNG", "value": "0xE0E0D02F", "bits": 32 } },
+        { "id": "mute", "label": "Silencio", "icon": "volume_off", "signal": { "mode": "protocol", "protocol": "SAMSUNG", "value": "0xE0E0F00F", "bits": 32 } },
+        { "id": "ch_up", "label": "Canal +", "icon": "add", "signal": { "mode": "protocol", "protocol": "SAMSUNG", "value": "0xE0E048B7", "bits": 32 } },
+        { "id": "ch_down", "label": "Canal -", "icon": "remove", "signal": { "mode": "protocol", "protocol": "SAMSUNG", "value": "0xE0E008F7", "bits": 32 } }
+      ]
+    },
+    {
+      "id": "lg_tv",
+      "name": "TV LG",
+      "type": "tv",
+      "brand": "LG",
+      "icon": "tv",
+      "description": "Televisores LG webOS / LED (protocolo NEC 32 bits)",
+      "buttons": [
+        { "id": "power", "label": "Power", "icon": "power_settings_new", "color": "#ef4444", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0x20DF10EF", "bits": 32 } },
+        { "id": "input", "label": "Entrada", "icon": "input", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0x20DFD02F", "bits": 32 } },
+        { "id": "home", "label": "Home", "icon": "home", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0x20DF3EC1", "bits": 32 } },
+        { "id": "up", "label": "Arriba", "icon": "keyboard_arrow_up", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0x20DF02FD", "bits": 32 } },
+        { "id": "down", "label": "Abajo", "icon": "keyboard_arrow_down", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0x20DF827D", "bits": 32 } },
+        { "id": "left", "label": "Izquierda", "icon": "keyboard_arrow_left", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0x20DFE01F", "bits": 32 } },
+        { "id": "right", "label": "Derecha", "icon": "keyboard_arrow_right", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0x20DF609F", "bits": 32 } },
+        { "id": "ok", "label": "OK", "icon": "check_circle", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0x20DF22DD", "bits": 32 } },
+        { "id": "back", "label": "Atrás", "icon": "arrow_back", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0x20DF14EB", "bits": 32 } },
+        { "id": "vol_up", "label": "Vol +", "icon": "volume_up", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0x20DF40BF", "bits": 32 } },
+        { "id": "vol_down", "label": "Vol -", "icon": "volume_down", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0x20DFC03F", "bits": 32 } },
+        { "id": "mute", "label": "Silencio", "icon": "volume_off", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0x20DF906F", "bits": 32 } },
+        { "id": "ch_up", "label": "Canal +", "icon": "add", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0x20DF00FF", "bits": 32 } },
+        { "id": "ch_down", "label": "Canal -", "icon": "remove", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0x20DF807F", "bits": 32 } }
+      ]
+    },
+    {
+      "id": "sony_tv",
+      "name": "TV Sony Bravia",
+      "type": "tv",
+      "brand": "Sony",
+      "icon": "tv",
+      "description": "Televisores Sony Bravia (protocolo SONY SIRC 12 bits)",
+      "buttons": [
+        { "id": "power", "label": "Power", "icon": "power_settings_new", "color": "#ef4444", "signal": { "mode": "protocol", "protocol": "SONY", "value": "0xA90", "bits": 12, "repeat": 2 } },
+        { "id": "input", "label": "Entrada", "icon": "input", "signal": { "mode": "protocol", "protocol": "SONY", "value": "0xA50", "bits": 12, "repeat": 2 } },
+        { "id": "vol_up", "label": "Vol +", "icon": "volume_up", "signal": { "mode": "protocol", "protocol": "SONY", "value": "0x490", "bits": 12, "repeat": 2 } },
+        { "id": "vol_down", "label": "Vol -", "icon": "volume_down", "signal": { "mode": "protocol", "protocol": "SONY", "value": "0xC90", "bits": 12, "repeat": 2 } },
+        { "id": "mute", "label": "Silencio", "icon": "volume_off", "signal": { "mode": "protocol", "protocol": "SONY", "value": "0x290", "bits": 12, "repeat": 2 } },
+        { "id": "ch_up", "label": "Canal +", "icon": "add", "signal": { "mode": "protocol", "protocol": "SONY", "value": "0x090", "bits": 12, "repeat": 2 } },
+        { "id": "ch_down", "label": "Canal -", "icon": "remove", "signal": { "mode": "protocol", "protocol": "SONY", "value": "0x890", "bits": 12, "repeat": 2 } }
+      ]
+    },
+    {
+      "id": "roku_tv",
+      "name": "Roku TV / TCL / Hisense",
+      "type": "tv",
+      "brand": "Roku",
+      "icon": "tv",
+      "description": "Roku TV, TCL Roku e Hisense Roku (protocolo NEC 32 bits)",
+      "buttons": [
+        { "id": "power", "label": "Power", "icon": "power_settings_new", "color": "#ef4444", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0x57E3E817", "bits": 32 } },
+        { "id": "home", "label": "Home", "icon": "home", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0x57E3C03F", "bits": 32 } },
+        { "id": "back", "label": "Atrás", "icon": "arrow_back", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0x57E36699", "bits": 32 } },
+        { "id": "up", "label": "Arriba", "icon": "keyboard_arrow_up", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0x57E39867", "bits": 32 } },
+        { "id": "down", "label": "Abajo", "icon": "keyboard_arrow_down", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0x57E3CC33", "bits": 32 } },
+        { "id": "left", "label": "Izquierda", "icon": "keyboard_arrow_left", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0x57E37887", "bits": 32 } },
+        { "id": "right", "label": "Derecha", "icon": "keyboard_arrow_right", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0x57E3B44B", "bits": 32 } },
+        { "id": "ok", "label": "OK", "icon": "check_circle", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0x57E354AB", "bits": 32 } },
+        { "id": "play_pause", "label": "Play/Pause", "icon": "play_arrow", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0x57E332CD", "bits": 32 } },
+        { "id": "vol_up", "label": "Vol +", "icon": "volume_up", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0x57E3F00F", "bits": 32 } },
+        { "id": "vol_down", "label": "Vol -", "icon": "volume_down", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0x57E308F7", "bits": 32 } },
+        { "id": "mute", "label": "Silencio", "icon": "volume_off", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0x57E304FB", "bits": 32 } }
+      ]
+    },
+    {
+      "id": "led_rgb_24",
+      "name": "Tira LED RGB (24 teclas)",
+      "type": "led",
+      "brand": "Genérico",
+      "icon": "lightbulb",
+      "description": "Controlador IR estándar de 24 teclas para tiras y focos LED RGB",
+      "buttons": [
+        { "id": "on", "label": "Encender", "icon": "power_settings_new", "color": "#22c55e", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0xF7C03F", "bits": 32 } },
+        { "id": "off", "label": "Apagar", "icon": "power_off", "color": "#ef4444", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0xF740BF", "bits": 32 } },
+        { "id": "bright_up", "label": "Brillo +", "icon": "brightness_high", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0xF700FF", "bits": 32 } },
+        { "id": "bright_down", "label": "Brillo -", "icon": "brightness_low", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0xF7807F", "bits": 32 } },
+        { "id": "red", "label": "Rojo", "icon": "circle", "color": "#ef4444", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0xF720DF", "bits": 32 } },
+        { "id": "green", "label": "Verde", "icon": "circle", "color": "#22c55e", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0xF7A05F", "bits": 32 } },
+        { "id": "blue", "label": "Azul", "icon": "circle", "color": "#3b82f6", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0xF7609F", "bits": 32 } },
+        { "id": "white", "label": "Blanco", "icon": "circle", "color": "#e5e7eb", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0xF7E01F", "bits": 32 } },
+        { "id": "flash", "label": "Flash", "icon": "flash_on", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0xF7D02F", "bits": 32 } },
+        { "id": "strobe", "label": "Strobe", "icon": "bolt", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0xF7F00F", "bits": 32 } },
+        { "id": "fade", "label": "Fade", "icon": "gradient", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0xF7C837", "bits": 32 } },
+        { "id": "smooth", "label": "Smooth", "icon": "waves", "signal": { "mode": "protocol", "protocol": "NEC", "value": "0xF7E817", "bits": 32 } }
+      ]
+    },
+    {
+      "id": "samsung_soundbar",
+      "name": "Barra de Sonido Samsung",
+      "type": "audio",
+      "brand": "Samsung",
+      "icon": "speaker",
+      "description": "Barras de sonido Samsung serie HW (protocolo SAMSUNG 32 bits)",
+      "buttons": [
+        { "id": "power", "label": "Power", "icon": "power_settings_new", "color": "#ef4444", "signal": { "mode": "protocol", "protocol": "SAMSUNG", "value": "0xE0E040BF", "bits": 32 } },
+        { "id": "source", "label": "Fuente", "icon": "input", "signal": { "mode": "protocol", "protocol": "SAMSUNG", "value": "0xE0E0807F", "bits": 32 } },
+        { "id": "bt_pair", "label": "Bluetooth", "icon": "bluetooth", "signal": { "mode": "protocol", "protocol": "SAMSUNG", "value": "0xE0E0B44B", "bits": 32 } },
+        { "id": "vol_up", "label": "Vol +", "icon": "volume_up", "signal": { "mode": "protocol", "protocol": "SAMSUNG", "value": "0xE0E0E01F", "bits": 32 } },
+        { "id": "vol_down", "label": "Vol -", "icon": "volume_down", "signal": { "mode": "protocol", "protocol": "SAMSUNG", "value": "0xE0E0D02F", "bits": 32 } },
+        { "id": "mute", "label": "Silencio", "icon": "volume_off", "signal": { "mode": "protocol", "protocol": "SAMSUNG", "value": "0xE0E0F00F", "bits": 32 } }
+      ]
+    },
+    {
+      "id": "ac_midea",
+      "name": "Minisplit Midea",
+      "type": "ac",
+      "brand": "Midea",
+      "icon": "ac_unit",
+      "acProtocol": "MIDEA",
+      "description": "Aires acondicionados Midea y OEM compatibles (Carrier, Toshiba, Comfee)",
+      "acState": { "power": false, "mode": "cool", "temp": 24, "fan": "auto", "swingV": false, "swingH": false },
+      "buttons": []
+    },
+    {
+      "id": "ac_daikin",
+      "name": "Minisplit Daikin",
+      "type": "ac",
+      "brand": "Daikin",
+      "icon": "ac_unit",
+      "acProtocol": "DAIKIN",
+      "description": "Aires acondicionados Daikin inverter y split estándar",
+      "acState": { "power": false, "mode": "cool", "temp": 24, "fan": "auto", "swingV": false, "swingH": false },
+      "buttons": []
+    },
+    {
+      "id": "ac_lg",
+      "name": "Minisplit LG",
+      "type": "ac",
+      "brand": "LG",
+      "icon": "ac_unit",
+      "acProtocol": "LG",
+      "description": "Aires acondicionados LG Dual Inverter y ArtCool",
+      "acState": { "power": false, "mode": "cool", "temp": 24, "fan": "auto", "swingV": false, "swingH": false },
+      "buttons": []
+    },
+    {
+      "id": "ac_samsung",
+      "name": "Minisplit Samsung",
+      "type": "ac",
+      "brand": "Samsung",
+      "icon": "ac_unit",
+      "acProtocol": "SAMSUNG_AC",
+      "description": "Aires acondicionados Samsung WindFree / Digital Inverter",
+      "acState": { "power": false, "mode": "cool", "temp": 24, "fan": "auto", "swingV": false, "swingH": false },
+      "buttons": []
+    },
+    {
+      "id": "ac_gree",
+      "name": "Minisplit Gree",
+      "type": "ac",
+      "brand": "Gree",
+      "icon": "ac_unit",
+      "acProtocol": "GREE",
+      "description": "Aires acondicionados Gree y marcas OEM basadas en Gree",
+      "acState": { "power": false, "mode": "cool", "temp": 24, "fan": "auto", "swingV": false, "swingH": false },
+      "buttons": []
+    },
+    {
+      "id": "ac_coolix",
+      "name": "Minisplit Coolix / Mirage",
+      "type": "ac",
+      "brand": "Mirage / Coolix",
+      "icon": "ac_unit",
+      "acProtocol": "COOLIX",
+      "description": "Compatible con Mirage, York, Whirpool, Beko y OEM Coolix",
+      "acState": { "power": false, "mode": "cool", "temp": 24, "fan": "auto", "swingV": false, "swingH": false },
+      "buttons": []
+    },
+    {
+      "id": "ac_mitsubishi",
+      "name": "Minisplit Mitsubishi",
+      "type": "ac",
+      "brand": "Mitsubishi",
+      "icon": "ac_unit",
+      "acProtocol": "MITSUBISHI_AC",
+      "description": "Aires acondicionados Mitsubishi Electric Split",
+      "acState": { "power": false, "mode": "cool", "temp": 24, "fan": "auto", "swingV": false, "swingH": false },
+      "buttons": []
+    }
+  ]
+}
