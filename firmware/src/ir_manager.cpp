@@ -21,8 +21,11 @@ void IrManager::setTxInverted(bool txInverted) {
 
 void IrManager::recreateDrivers() {
   delete _irrecv;
+  _irrecv = nullptr;
   delete _irsend;
+  _irsend = nullptr;
   delete _irac;
+  _irac = nullptr;
 
   _irrecv = new IRrecv(IR_RX_PIN, IR_CAPTURE_BUFFER_SIZE, IR_TIMEOUT_MS, true);
   _irrecv->setUnknownThreshold(IR_MIN_UNKNOWN_SIZE);

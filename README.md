@@ -15,7 +15,7 @@ Hub universal de **emisión y recepción infrarroja (IR)** basado en **Seeed Stu
 | :--- | :--- | :--- | :--- |
 | **Receptor IR (3 pines)** | `VCC (+)` | `3V3` | - |
 | | `GND (-)` | `GND` | - |
-| | `OUT / S (Señal)` | `D2` | `GPIO4` |
+| | `OUT / S (Señal)` | `D7` | `GPIO20` |
 | **Emisor IR (3 pines)** | `VCC (+)` | `3V3` | - |
 | | `GND (-)` | `GND` | - |
 | | `DAT / S (Señal)` | `D10` | `GPIO10` |

@@ -69,7 +69,7 @@ fun HubConnectScreen(
           Column {
             Text("XIAO IR Hub", style = MaterialTheme.typography.headlineSmall)
             Text(
-              "Seeed Studio XIAO ESP32C3 · RX D2 / TX D10",
+              "Seeed Studio XIAO ESP32C3 · RX D7 / TX D10",
               style = MaterialTheme.typography.bodySmall,
               color = MaterialTheme.colorScheme.onSurfaceVariant
             )

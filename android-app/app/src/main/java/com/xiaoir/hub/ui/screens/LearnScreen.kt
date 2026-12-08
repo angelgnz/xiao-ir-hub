@@ -66,7 +66,7 @@ fun LearnScreen(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
           Icon(Icons.Default.Sensors, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
           Column {
-            Text("Receptor IR (D2 / GPIO4)", style = MaterialTheme.typography.titleMedium)
+            Text("Receptor IR (D7 / GPIO20)", style = MaterialTheme.typography.titleMedium)
             Text(
               if (isLearning) {
                 "Escuchando señales IR... (${((remainingMs + 999) / 1000).coerceAtLeast(1)}s)"

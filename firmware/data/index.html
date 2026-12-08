@@ -21,7 +21,7 @@
       </div>
       <div class="header-meta">
         <div class="ir-transceiver" id="irTransceiver" aria-label="Actividad infrarroja">
-          <span class="ir-pin" id="ledRx" title="Receptor IR en D2 (GPIO4)"><span class="led" aria-hidden="true"></span>RX D2</span>
+          <span class="ir-pin" id="ledRx" title="Receptor IR en D7 (GPIO20)"><span class="led" aria-hidden="true"></span><span id="ledRxText">RX D7</span></span>
           <span class="ir-pin" id="ledTx" title="Emisor IR en D10 (GPIO10)"><span class="led" aria-hidden="true"></span>TX D10</span>
         </div>
         <span class="badge" id="badgeWifi">WiFi</span>
@@ -81,7 +81,7 @@
 
         <div id="remotesEmpty" class="empty-card hidden">
           <h3>No hay controles guardados</h3>
-          <p class="muted">Importa un preset desde <strong>Librería</strong> o crea uno nuevo y captura sus botones con el receptor IR (D2 / GPIO4).</p>
+          <p class="muted">Importa un preset desde <strong>Librería</strong> o crea uno nuevo y captura sus botones con el receptor IR (D7 / GPIO20).</p>
           <div class="actions-row">
             <a href="#library" class="btn primary" id="btnGoLibrary">Explorar Librería</a>
             <a href="#learn" class="btn secondary" id="btnGoLearn">Aprender código IR</a>
@@ -157,7 +157,7 @@
       <!-- TAB: APRENDER IR -->
       <section id="tab-learn" class="panel hidden" aria-labelledby="learnHeading">
         <div class="panel-header">
-          <h2 id="learnHeading">Aprendizaje IR (D2 / GPIO4)</h2>
+          <h2 id="learnHeading">Aprendizaje IR (D7 / GPIO20)</h2>
           <div class="actions-row">
             <button type="button" class="btn primary" id="btnStartLearn">Escuchar IR (15s)</button>
             <button type="button" class="btn secondary hidden" id="btnStopLearn">Detener escucha</button>
@@ -416,7 +416,7 @@
   <dialog id="quickLearnDialog" closedby="any" aria-labelledby="quickLearnTitle">
     <form id="quickLearnForm" method="dialog">
       <h1 id="quickLearnTitle">Aprender nuevo botón</h1>
-      <p id="quickLearnStatus" class="status-banner" role="status" aria-live="polite">Apunta el control al receptor IR (D2 / GPIO4) y presiona el botón físico...</p>
+      <p id="quickLearnStatus" class="status-banner" role="status" aria-live="polite">Apunta el control al receptor IR (D7 / GPIO20) y presiona el botón físico...</p>
       <div class="form-grid single form-actions-bar">
         <div class="field">
           <label for="quickLearnLabel">Nombre del botón</label>

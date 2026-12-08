@@ -13,12 +13,12 @@ Propietario de casa inteligente operando equipos infrarrojos con el teléfono de
 
 ## Brand
 - Color: Hardware warm stone (`#f3f1ec` / `#fbfaf7`) en claro, carbon graphite (`#111110` / `#1a1918`) en oscuro, y acento emisor IR ámbar-naranja (`#b83b0a` en claro, `#ff7a3d` en oscuro). Verde bosque (`#166534` / `#4ade80`) para estado conectado; rojo (`#b91c1c` / `#f87171`) para acciones destructivas y errores.
-- Type: Pila del sistema (`system-ui` / sans-serif) para controles y títulos, y `ui-monospace` con `tabular-nums` para telemetría de pines (`RX D2`, `TX D10`), temperatura AC, códigos hexadecimales e IP/MAC.
-- Keep: Indicador de transceptor `RX D2` / `TX D10` en la barra superior, teclado táctil con bisel inferior y barra superior de color para teclas de preset (`Power`, RGB), cero dependencias externas ni fuentes web para mantener el tamaño mínimo en LittleFS.
+- Type: Pila del sistema (`system-ui` / sans-serif) para controles y títulos, y `ui-monospace` con `tabular-nums` para telemetría de pines (`RX D7`, `TX D10`), temperatura AC, códigos hexadecimales e IP/MAC.
+- Keep: Indicador de transceptor `RX D7` / `TX D10` en la barra superior, teclado táctil con bisel inferior y barra superior de color para teclas de preset (`Power`, RGB), cero dependencias externas ni fuentes web para mantener el tamaño mínimo en LittleFS.
 
 ## Accepted
 - Sin fuentes web externas ni frameworks JS: restricción de memoria/espacio LittleFS en ESP32-C3 y operación 100% offline/LAN (decisión de arquitectura y usuario, 2026-12-08).
-- Indicadores `RX D2` / `TX D10` y badges de estado en barra superior: reflejan el hardware real del XIAO ESP32C3 sin inventar métricas (aprobado en tratamiento, 2026-12-08).
+- Indicadores `RX D7` / `TX D10` y badges de estado en barra superior: reflejan el hardware real del XIAO ESP32C3 sin inventar métricas (aprobado en tratamiento, 2026-12-08).
 
 ## Off limits
 - Contrato REST y WebSocket de `firmware/src/web_server.cpp` (`/api/*`, puerto WS 81, tokens Bearer/query y fallback `closedby="any"`).

@@ -3,10 +3,10 @@
 #include <Arduino.h>
 
 // Hardware pin mapping for Seeed Studio XIAO ESP32C3
-// Receptor IR (3 pines): VCC -> 3V3, GND -> GND, OUT/S -> D2 (GPIO4)
+// Receptor IR (3 pines): VCC -> 3V3, GND -> GND, OUT/S -> D7 (GPIO20)
 // Emisor IR (3 pines):   VCC -> 3V3, GND -> GND, DAT/S -> D10 (GPIO10)
-static constexpr uint8_t IR_RX_PIN = 4;   // D2
-static constexpr uint8_t IR_TX_PIN = 10;  // D10
+static constexpr uint8_t IR_RX_PIN = 20;  // D7 (GPIO20)
+static constexpr uint8_t IR_TX_PIN = 10;  // D10 (GPIO10)
 
 // IR capture / send parameters
 static constexpr uint16_t IR_CAPTURE_BUFFER_SIZE = 1024;

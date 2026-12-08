@@ -7,6 +7,7 @@
 #include <IRac.h>
 #include <IRutils.h>
 #include <functional>
+#include "config.h"
 #include "models.h"
 
 class IrManager {

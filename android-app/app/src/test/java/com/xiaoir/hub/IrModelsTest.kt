@@ -76,9 +76,9 @@ class IrModelsTest {
         "deviceId": "xiao_ir_112233",
         "hostname": "xiao-ir",
         "version": "1.0.0",
-        "irRxPin": 4,
+        "irRxPin": 20,
         "irTxPin": 10,
-        "irRxLabel": "D2 (GPIO4)",
+        "irRxLabel": "D7 (GPIO20)",
         "irTxLabel": "D10 (GPIO10)",
         "irTxInverted": false,
         "wifiConnected": true,
@@ -91,7 +91,7 @@ class IrModelsTest {
     )
     val status = HubStatus.fromJson(statusJson)
     assertEquals("xiao_ir_112233", status.deviceId)
-    assertEquals("D2 (GPIO4)", status.irRxLabel)
+    assertEquals("D7 (GPIO20)", status.irRxLabel)
     assertEquals("D10 (GPIO10)", status.irTxLabel)
     assertFalse(status.irTxInverted)
     assertTrue(status.mqttConnected)

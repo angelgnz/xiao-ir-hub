@@ -276,7 +276,8 @@ void HubWebServer::handleStatus() {
   doc["board"] = "Seeed Studio XIAO ESP32C3";
   doc["irRxPin"] = IR_RX_PIN;
   doc["irTxPin"] = IR_TX_PIN;
-  doc["irRxLabel"] = "D2 (GPIO4)";
+  doc["irRxLabel"] = "D7 (GPIO20)";
+  doc["irRxShort"] = "D7";
   doc["irTxLabel"] = "D10 (GPIO10)";
   doc["irTxInverted"] = _cfg.irTxInverted;
   doc["apMode"] = _wifi.isApMode();

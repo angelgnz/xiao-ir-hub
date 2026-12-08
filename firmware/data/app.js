@@ -69,6 +69,21 @@
     if (pin) pin.classList.toggle("rx-active", Boolean(active));
   }
 
+  function updateRxPinUi(irRxLabel, irRxShort) {
+    const label = irRxLabel || state.status?.irRxLabel || "D7 (GPIO20)";
+    const shortPin = irRxShort || state.status?.irRxShort || "D7";
+    if (state.status) {
+      state.status.irRxLabel = label;
+      state.status.irRxShort = shortPin;
+    }
+    const rxText = $("ledRxText");
+    if (rxText) rxText.textContent = `RX ${shortPin}`;
+    const ledRx = $("ledRx");
+    if (ledRx) ledRx.title = `Receptor IR en ${label}`;
+    const learnHeading = $("learnHeading");
+    if (learnHeading) learnHeading.textContent = `Aprendizaje IR (${label})`;
+  }
+
   async function withBusy(btn, fn) {
     if (!btn) return fn();
     if (btn.disabled) return;
@@ -330,7 +345,8 @@
     const hwList = $("hardwareInfoList");
     clearEl(hwList);
     addKvRow(hwList, "Placa", s.board || "Seeed Studio XIAO ESP32C3", true);
-    addKvRow(hwList, "Receptor IR", s.irRxLabel || "D2 (GPIO4)", true);
+    addKvRow(hwList, "Receptor IR", s.irRxLabel || "D7 (GPIO20)", true);
+    updateRxPinUi(s.irRxLabel, s.irRxShort);
     addKvRow(hwList, "Emisor IR", s.irTxLabel || "D10 (GPIO10)", true);
     addKvRow(hwList, "Device ID", s.deviceId || "-", true);
     addKvRow(hwList, "MAC", s.mac || "-", true);
@@ -582,7 +598,8 @@
     setRxActive(active);
     if (active) {
       const secs = Math.ceil((remainingMs || 15000) / 1000);
-      banner.textContent = `Escuchando señal IR en D2 (GPIO4)... (${secs}s restantes)`;
+      const rxLabel = state.status?.irRxLabel || "D7 (GPIO20)";
+      banner.textContent = `Escuchando señal IR en ${rxLabel}... (${secs}s restantes)`;
     } else {
       banner.textContent = "Presiona «Escuchar IR» y apunta tu control remoto físico hacia el receptor IR del XIAO ESP32C3.";
     }
@@ -625,6 +642,7 @@
     state.pollTimer = setInterval(async () => {
       try {
         const st = await api("/api/learn/status");
+        if (st.irRxLabel) updateRxPinUi(st.irRxLabel, st.irRxShort);
         if (st.hasCaptured && st.captured && !st.learning) {
           onIrCaptured(st.captured);
         } else {
@@ -866,10 +884,15 @@
       state.quickLearnCaptured = null;
       $("quickLearnForm").reset();
       $("btnConfirmQuickLearn").disabled = true;
-      $("quickLearnStatus").textContent = "Apunta el control al receptor IR (D2 / GPIO4) y presiona el botón físico...";
+      const rxLabel = state.status?.irRxLabel || "D7 (GPIO20)";
+      $("quickLearnStatus").textContent = `Apunta el control al receptor IR (${rxLabel}) y presiona el botón físico...`;
       $("quickLearnDialog").showModal();
       try {
-        await api("/api/learn/start", { method: "POST", body: JSON.stringify({ timeoutSec: 20 }) });
+        const res = await api("/api/learn/start", { method: "POST", body: JSON.stringify({ timeoutSec: 20 }) });
+        if (res.irRxLabel) {
+          updateRxPinUi(res.irRxLabel, res.irRxShort);
+          $("quickLearnStatus").textContent = `Apunta el control al receptor IR (${res.irRxLabel}) y presiona el botón físico...`;
+        }
         setRxActive(true);
         startLearnPolling();
       } catch (err) {
@@ -921,7 +944,8 @@
     // Learn Tab
     $("btnStartLearn").addEventListener("click", () => withBusy($("btnStartLearn"), async () => {
       try {
-        await api("/api/learn/start", { method: "POST", body: JSON.stringify({ timeoutSec: 15 }) });
+        const res = await api("/api/learn/start", { method: "POST", body: JSON.stringify({ timeoutSec: 15 }) });
+        if (res.irRxLabel) updateRxPinUi(res.irRxLabel, res.irRxShort);
         updateLearnBanner(true, 15000);
         startLearnPolling();
       } catch (err) {

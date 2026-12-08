@@ -218,7 +218,7 @@ fun RemoteControlScreen(
           Text(
             text = when {
               capturedSignal != null -> "Señal capturada: ${capturedSignal.summaryText()}"
-              isLearning -> "Apunta tu control físico al receptor IR (D2 / GPIO4) y presiona la tecla..."
+              isLearning -> "Apunta tu control físico al receptor IR (D7 / GPIO20) y presiona la tecla..."
               else -> "Tiempo agotado. Toca Reintentar o cancela."
             },
             style = MaterialTheme.typography.bodyMedium
