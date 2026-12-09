@@ -54,6 +54,7 @@ fun SettingsScreen(
   var portalPassword by remember(config) { mutableStateOf("") }
   var apPassword by remember(config) { mutableStateOf("") }
   var clearApPass by remember(config) { mutableStateOf(false) }
+  var keepApEnabled by remember(config) { mutableStateOf(config.keepApEnabled) }
 
   Column(
     modifier = Modifier
@@ -109,6 +110,17 @@ fun SettingsScreen(
           singleLine = true,
           modifier = Modifier.fillMaxWidth()
         )
+        Row(
+          modifier = Modifier.fillMaxWidth(),
+          horizontalArrangement = Arrangement.SpaceBetween,
+          verticalAlignment = Alignment.CenterVertically
+        ) {
+          Column(modifier = Modifier.weight(1f)) {
+            Text("Modo dual (mantener AP XIAO-IR-Setup activo)", style = MaterialTheme.typography.bodyMedium)
+            Text("Mantiene 192.168.4.1 disponible junto al WiFi local", style = MaterialTheme.typography.bodySmall)
+          }
+          Switch(checked = keepApEnabled, onCheckedChange = { keepApEnabled = it })
+        }
         Row(
           modifier = Modifier.fillMaxWidth(),
           horizontalArrangement = Arrangement.SpaceBetween,
@@ -264,7 +276,8 @@ fun SettingsScreen(
                   portalAuthEnabled = portalAuthEnabled,
                   portalPassword = portalPassword,
                   apPassword = apPassword,
-                  clearApPass = clearApPass
+                  clearApPass = clearApPass,
+                  keepApEnabled = keepApEnabled
                 )
               )
             },

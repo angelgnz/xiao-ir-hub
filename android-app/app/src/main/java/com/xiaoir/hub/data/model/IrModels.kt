@@ -303,7 +303,8 @@ data class DeviceConfig(
   val portalPasswordSet: Boolean = false,
   val apPassword: String = "",
   val apPasswordSet: Boolean = false,
-  val clearApPass: Boolean = false
+  val clearApPass: Boolean = false,
+  val keepApEnabled: Boolean = false
 ) {
   fun toJson(): JSONObject = JSONObject().apply {
     put("wifiSsid", wifiSsid)
@@ -321,6 +322,7 @@ data class DeviceConfig(
     if (portalPassword.isNotBlank()) put("portalPassword", portalPassword)
     if (apPassword.isNotBlank()) put("apPassword", apPassword)
     if (clearApPass) put("clearApPass", true)
+    put("keepApEnabled", keepApEnabled)
   }
 
   companion object {
@@ -338,7 +340,8 @@ data class DeviceConfig(
       irTxInverted = obj.optBoolean("irTxInverted", false),
       portalAuthEnabled = obj.optBoolean("portalAuthEnabled", false),
       portalPasswordSet = obj.optBoolean("portalPasswordSet", false),
-      apPasswordSet = obj.optBoolean("apPasswordSet", false)
+      apPasswordSet = obj.optBoolean("apPasswordSet", false),
+      keepApEnabled = obj.optBoolean("keepApEnabled", false)
     )
   }
 }

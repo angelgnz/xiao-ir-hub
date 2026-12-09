@@ -20,6 +20,7 @@ struct DeviceConfig {
   String portalPassword = "";
   String portalToken = "";
   String apPassword = "";
+  bool keepApEnabled = false;
 };
 
 struct IrSignal {

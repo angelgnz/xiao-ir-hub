@@ -841,7 +841,7 @@ button {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .form-grid-mqtt .field-span-2 {
+  .field-span-2 {
     grid-column: span 2;
   }
 }
@@ -892,6 +892,153 @@ label.field-label {
   height: 18px;
   flex-shrink: 0;
   margin: 0;
+}
+
+.input-with-action {
+  display: flex;
+  gap: var(--sp-2);
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+
+.input-with-action input {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.input-with-action .btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.wifi-scan-box {
+  margin-top: var(--sp-2);
+  padding: var(--sp-3);
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+
+.wifi-scan-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-2);
+}
+
+.wifi-scan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.wifi-net-btn {
+  appearance: none;
+  width: 100%;
+  min-block-size: 44px;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.wifi-net-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--key);
+}
+
+.wifi-net-btn.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.wifi-net-ssid {
+  font-weight: 600;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wifi-net-meta {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: 0.75rem 0.9rem;
+  margin-top: var(--sp-3);
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  cursor: pointer;
+}
+
+.switch-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.switch-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.switch-input {
+  appearance: none;
+  position: relative;
+  flex: 0 0 auto;
+  width: 46px;
+  height: 26px;
+  margin: 0;
+  border-radius: 999px;
+  border: 1px solid var(--input-border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.switch-input::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: transform 140ms ease, background-color 140ms ease;
+}
+
+.switch-input:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.switch-input:checked::before {
+  transform: translateX(20px);
+  background: var(--accent-text);
 }
 
 input[type="text"],
@@ -1166,7 +1313,10 @@ dialog h1 {
   .pad-btn,
   .pad-btn-del,
   .chip,
-  .toast {
+  .toast,
+  .wifi-net-btn,
+  .switch-input,
+  .switch-input::before {
     transition: none;
   }
 
@@ -1194,5 +1344,22 @@ dialog h1 {
 
   .chip[aria-pressed="true"] {
     outline: 2px solid Highlight;
+  }
+
+  .switch-input {
+    border: 2px solid ButtonText;
+  }
+
+  .switch-input::before {
+    background: ButtonText;
+  }
+
+  .switch-input:checked {
+    background: Highlight;
+    border-color: Highlight;
+  }
+
+  .switch-input:checked::before {
+    background: HighlightText;
   }
 }

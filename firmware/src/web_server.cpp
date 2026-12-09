@@ -2,6 +2,7 @@
 
 #include <LittleFS.h>
 #include <ArduinoJson.h>
+#include <WiFi.h>
 #include <uri/UriBraces.h>
 #include "config.h"
 #include "storage_manager.h"
@@ -143,6 +144,7 @@ void HubWebServer::setupRoutes() {
 
   _server.on("/api/config", HTTP_GET, [this]() { handleGetConfig(); });
   _server.on("/api/config", HTTP_POST, [this]() { handleSaveConfig(); });
+  _server.on("/api/wifi/scan", HTTP_GET, [this]() { handleWifiScan(); });
 
   _server.on("/api/ha/rediscover", HTTP_POST, [this]() { handleHaRediscover(); });
   _server.on("/api/system/reboot", HTTP_POST, [this]() { handleReboot(); });
@@ -157,8 +159,8 @@ void HubWebServer::setupRoutes() {
     if (!uri.startsWith("/api/") && serveStaticFile(uri)) {
       return;
     }
-    if (_wifi.isApMode() && !uri.startsWith("/api/")) {
-      _server.sendHeader("Location", String("http://") + _wifi.ipAddress() + "/", true);
+    if (_wifi.isApActive() && !uri.startsWith("/api/") && _server.client().localIP() == WiFi.softAPIP()) {
+      _server.sendHeader("Location", String("http://") + _wifi.apIpAddress() + "/", true);
       _server.send(302, "text/plain", "");
       return;
     }
@@ -281,6 +283,9 @@ void HubWebServer::handleStatus() {
   doc["irTxLabel"] = "D10 (GPIO10)";
   doc["irTxInverted"] = _cfg.irTxInverted;
   doc["apMode"] = _wifi.isApMode();
+  doc["apActive"] = _wifi.isApActive();
+  doc["dualMode"] = _wifi.isDualMode();
+  doc["apIp"] = _wifi.isApActive() ? _wifi.apIpAddress() : "";
   doc["wifiConnected"] = _wifi.isStaConnected();
   doc["ip"] = _wifi.ipAddress();
   doc["mac"] = _wifi.macAddress();
@@ -616,7 +621,8 @@ void HubWebServer::handleSaveConfig() {
   bool wifiChanged = (prev.wifiSsid != _cfg.wifiSsid) ||
                      (prev.wifiPass != _cfg.wifiPass) ||
                      (prev.hostname != _cfg.hostname) ||
-                     (prev.apPassword != _cfg.apPassword);
+                     (prev.apPassword != _cfg.apPassword) ||
+                     (prev.keepApEnabled != _cfg.keepApEnabled);
 
   if (!_storage.saveConfig(_cfg)) {
     _cfg = prev;
@@ -635,6 +641,24 @@ void HubWebServer::handleSaveConfig() {
   configToJson(_cfg, resp["config"].to<JsonObject>(), false);
   String out;
   serializeJson(resp, out);
+  sendJson(200, out);
+}
+
+void HubWebServer::handleWifiScan() {
+  if (!requireAuth()) return;
+  auto networks = _wifi.scanNetworks();
+  JsonDocument doc;
+  doc["ok"] = true;
+  JsonArray arr = doc["networks"].to<JsonArray>();
+  for (const auto& net : networks) {
+    JsonObject o = arr.add<JsonObject>();
+    o["ssid"] = net.ssid;
+    o["rssi"] = net.rssi;
+    o["secure"] = net.secure;
+    o["channel"] = net.channel;
+  }
+  String out;
+  serializeJson(doc, out);
   sendJson(200, out);
 }
 

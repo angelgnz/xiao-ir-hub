@@ -3,6 +3,7 @@
 #include <WiFi.h>
 #include <ESPmDNS.h>
 #include <ArduinoOTA.h>
+#include <algorithm>
 #include "config.h"
 
 void WifiManager::begin(const DeviceConfig& cfg) {
@@ -10,6 +11,9 @@ void WifiManager::begin(const DeviceConfig& cfg) {
   _apPassword = cfg.apPassword;
   _portalAuthEnabled = cfg.portalAuthEnabled;
   _portalPassword = cfg.portalPassword;
+  _apMode = false;
+  _apActive = false;
+  _dualMode = false;
 
   uint8_t mac[6];
   WiFi.macAddress(mac);
@@ -20,7 +24,7 @@ void WifiManager::begin(const DeviceConfig& cfg) {
   WiFi.setHostname(_hostname.c_str());
 
   if (cfg.wifiSsid.length() > 0) {
-    WiFi.mode(WIFI_STA);
+    WiFi.mode(cfg.keepApEnabled ? WIFI_AP_STA : WIFI_STA);
     WiFi.begin(cfg.wifiSsid.c_str(), cfg.wifiPass.c_str());
     Serial.printf("[WiFi] Connecting to %s", cfg.wifiSsid.c_str());
 
@@ -34,6 +38,10 @@ void WifiManager::begin(const DeviceConfig& cfg) {
     if (WiFi.status() == WL_CONNECTED) {
       _apMode = false;
       Serial.printf("[WiFi] Connected! IP: %s\n", WiFi.localIP().toString().c_str());
+      if (cfg.keepApEnabled) {
+        startSoftAp();
+        _dualMode = true;
+      }
       startMdnsAndOta();
       return;
     }
@@ -43,21 +51,28 @@ void WifiManager::begin(const DeviceConfig& cfg) {
   startApMode();
 }
 
-void WifiManager::startApMode() {
-  _apMode = true;
-  WiFi.disconnect(true);
-  WiFi.mode(WIFI_AP);
+void WifiManager::startSoftAp() {
   if (_apPassword.length() >= 8) {
     WiFi.softAP(AP_SSID, _apPassword.c_str());
-    Serial.printf("[WiFi] AP started (WPA2): %s\n", AP_SSID);
+    Serial.printf("[WiFi] SoftAP started (WPA2): %s\n", AP_SSID);
   } else {
     WiFi.softAP(AP_SSID);
+    Serial.printf("[WiFi] SoftAP started (open): %s\n", AP_SSID);
   }
   delay(100);
 
   IPAddress apIp = WiFi.softAPIP();
   _dnsServer.start(53, "*", apIp);
+  _apActive = true;
   Serial.printf("[WiFi] AP ready: %s (%s)\n", AP_SSID, apIp.toString().c_str());
+}
+
+void WifiManager::startApMode() {
+  _apMode = true;
+  _dualMode = false;
+  WiFi.disconnect(true);
+  WiFi.mode(WIFI_AP);
+  startSoftAp();
 }
 
 void WifiManager::startMdnsAndOta() {
@@ -84,15 +99,14 @@ void WifiManager::startMdnsAndOta() {
 }
 
 void WifiManager::loop() {
-  if (_apMode) {
+  if (_apActive) {
     _dnsServer.processNextRequest();
-  } else {
-    if (WiFi.status() == WL_CONNECTED) {
-      if (!_mdnsStarted) {
-        startMdnsAndOta();
-      }
-      ArduinoOTA.handle();
+  }
+  if (!_apMode && WiFi.status() == WL_CONNECTED) {
+    if (!_mdnsStarted) {
+      startMdnsAndOta();
     }
+    ArduinoOTA.handle();
   }
 }
 
@@ -105,6 +119,10 @@ String WifiManager::ipAddress() const {
   return WiFi.localIP().toString();
 }
 
+String WifiManager::apIpAddress() const {
+  return _apActive ? WiFi.softAPIP().toString() : String("");
+}
+
 String WifiManager::macAddress() const {
   return WiFi.macAddress();
 }
@@ -112,4 +130,54 @@ String WifiManager::macAddress() const {
 int32_t WifiManager::rssi() const {
   if (_apMode || WiFi.status() != WL_CONNECTED) return 0;
   return WiFi.RSSI();
+}
+
+std::vector<WifiNetworkInfo> WifiManager::scanNetworks() {
+  std::vector<WifiNetworkInfo> result;
+
+  if (WiFi.getMode() == WIFI_AP) {
+    WiFi.mode(WIFI_AP_STA);
+    delay(50);
+  }
+
+  int n = WiFi.scanNetworks(false, false, false, 150);
+  if (n > 0) {
+    for (int i = 0; i < n; ++i) {
+      String ssid = WiFi.SSID(i);
+      if (ssid.length() == 0) continue;
+
+      int32_t rssiVal = WiFi.RSSI(i);
+      bool isSecure = WiFi.encryptionType(i) != WIFI_AUTH_OPEN;
+      int32_t ch = WiFi.channel(i);
+
+      bool merged = false;
+      for (auto& existing : result) {
+        if (existing.ssid == ssid) {
+          if (rssiVal > existing.rssi) {
+            existing.rssi = rssiVal;
+            existing.secure = isSecure;
+            existing.channel = ch;
+          }
+          merged = true;
+          break;
+        }
+      }
+      if (!merged) {
+        WifiNetworkInfo info;
+        info.ssid = ssid;
+        info.rssi = rssiVal;
+        info.secure = isSecure;
+        info.channel = ch;
+        result.push_back(info);
+      }
+    }
+    std::sort(result.begin(), result.end(), [](const WifiNetworkInfo& a, const WifiNetworkInfo& b) {
+      return a.rssi > b.rssi;
+    });
+    if (result.size() > 20) {
+      result.resize(20);
+    }
+  }
+  WiFi.scanDelete();
+  return result;
 }

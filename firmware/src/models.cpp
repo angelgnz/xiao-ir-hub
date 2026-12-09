@@ -34,6 +34,7 @@ void configToJson(const DeviceConfig& cfg, JsonObject obj, bool includeSecrets) 
   obj["haDiscovery"] = cfg.haDiscovery;
   obj["irTxInverted"] = cfg.irTxInverted;
   obj["portalAuthEnabled"] = cfg.portalAuthEnabled;
+  obj["keepApEnabled"] = cfg.keepApEnabled;
   if (includeSecrets) {
     obj["portalPassword"] = cfg.portalPassword;
     obj["portalToken"] = cfg.portalToken;
@@ -91,6 +92,9 @@ void jsonToConfig(JsonObjectConst obj, DeviceConfig& cfg) {
     if (apPass.length() > 0) {
       cfg.apPassword = apPass;
     }
+  }
+  if (obj["keepApEnabled"].is<bool>()) {
+    cfg.keepApEnabled = obj["keepApEnabled"].as<bool>();
   }
 }
 

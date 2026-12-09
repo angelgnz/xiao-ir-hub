@@ -137,20 +137,23 @@ class IrModelsTest {
     assertFalse(auth.authenticated)
 
     val cfgJson = JSONObject(
-      """{"portalAuthEnabled":true,"portalPasswordSet":true,"apPasswordSet":true,"hostname":"xiao-ir"}"""
+      """{"portalAuthEnabled":true,"portalPasswordSet":true,"apPasswordSet":true,"keepApEnabled":true,"hostname":"xiao-ir"}"""
     )
     val parsedCfg = DeviceConfig.fromJson(cfgJson)
     assertTrue(parsedCfg.portalAuthEnabled)
     assertTrue(parsedCfg.portalPasswordSet)
     assertTrue(parsedCfg.apPasswordSet)
+    assertTrue(parsedCfg.keepApEnabled)
 
     val outbound = DeviceConfig(
       portalAuthEnabled = true,
       portalPassword = "mi_clave_segura",
-      apPassword = "ap_clave_123"
+      apPassword = "ap_clave_123",
+      keepApEnabled = true
     ).toJson()
     assertTrue(outbound.getBoolean("portalAuthEnabled"))
     assertEquals("mi_clave_segura", outbound.getString("portalPassword"))
     assertEquals("ap_clave_123", outbound.getString("apPassword"))
+    assertTrue(outbound.getBoolean("keepApEnabled"))
   }
 }

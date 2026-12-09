@@ -61,6 +61,7 @@ class HubWebServer {
   void handleImportLibrary();
   void handleGetConfig();
   void handleSaveConfig();
+  void handleWifiScan();
   void handleHaRediscover();
   void handleReboot();
 

@@ -258,9 +258,20 @@
           <fieldset class="settings-group">
             <legend>WiFi y Emisor IR</legend>
             <div class="form-grid">
-              <div class="field">
+              <div class="field field-span-2">
                 <label for="cfgWifiSsid">SSID WiFi</label>
-                <input type="text" id="cfgWifiSsid" placeholder="Nombre de tu red WiFi" autocorrect="off" autocapitalize="none" spellcheck="false">
+                <div class="input-with-action">
+                  <input type="text" id="cfgWifiSsid" placeholder="Nombre de tu red WiFi" aria-describedby="cfgWifiSsidHint" autocorrect="off" autocapitalize="none" spellcheck="false">
+                  <button type="button" class="btn secondary" id="btnScanWifi">Buscar redes</button>
+                </div>
+                <p id="cfgWifiSsidHint" class="field-hint">ESP32-C3 solo soporta redes WiFi de 2.4 GHz.</p>
+                <div id="wifiScanBox" class="wifi-scan-box hidden">
+                  <div class="wifi-scan-head">
+                    <span id="wifiScanStatus" class="field-hint" role="status" aria-live="polite">Redes cercanas</span>
+                    <button type="button" class="btn ghost small" id="btnCloseWifiScan">Cerrar</button>
+                  </div>
+                  <div id="wifiScanList" class="wifi-scan-list"></div>
+                </div>
               </div>
               <div class="field">
                 <label for="cfgWifiPass">Contraseña WiFi</label>
@@ -272,6 +283,13 @@
                 <input type="text" id="cfgHostname" placeholder="xiao-ir" autocorrect="off" autocapitalize="none" spellcheck="false">
               </div>
             </div>
+            <label class="switch-row" for="cfgKeepAp">
+              <span class="switch-copy">
+                <span class="switch-title">Modo dual (mantener AP XIAO-IR-Setup activo)</span>
+                <span id="cfgKeepApHint" class="field-hint">Mantiene 192.168.4.1 disponible mientras está conectado a tu WiFi. Recomendado definir contraseña del AP.</span>
+              </span>
+              <input type="checkbox" role="switch" id="cfgKeepAp" class="switch-input" aria-describedby="cfgKeepApHint">
+            </label>
             <div class="checkbox-stack">
               <label class="checkbox-inline" for="cfgIrInverted">
                 <input type="checkbox" id="cfgIrInverted"> Emisor IR invertido (activo en BAJO / transistor PNP)

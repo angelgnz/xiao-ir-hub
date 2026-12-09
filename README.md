@@ -66,7 +66,8 @@ pio device monitor
 
 1. Si el XIAO ESP32C3 aún no tiene credenciales WiFi guardadas, creará el punto de acceso **`XIAO-IR-Setup`** (abierto en el primer arranque para facilitar la configuración inicial).
 2. Conéctate desde tu teléfono o PC a la red `XIAO-IR-Setup` y abre `http://192.168.4.1` (se abrirá automáticamente en dispositivos con soporte de Captive Portal).
-3. En la pestaña **Ajustes**, introduce tu red WiFi (SSID y contraseña) y guarda. El dispositivo se reiniciará y se conectará a tu red local.
+3. En la pestaña **Ajustes**, puedes usar **"Buscar redes"** para elegir tu red WiFi de 2.4 GHz (o escribir el SSID a mano), introducir la contraseña y guardar. El dispositivo se reiniciará y se conectará a tu red local.
+   - Opcionalmente puedes activar **"Modo dual (mantener AP XIAO-IR-Setup activo)"** para conservar `XIAO-IR-Setup` (`192.168.4.1`) disponible incluso mientras está conectado a tu WiFi.
 4. **Seguridad opcional (desactivada al primer arranque)**:
    - En **Ajustes → Seguridad del Portal y AP**, puedes activar **"Proteger portal web, API y OTA con contraseña"** para exigir contraseña en el miniportal, la API REST, el WebSocket (puerto 81), la app Android y las actualizaciones OTA.
    - También puedes definir una contraseña WPA2 (mínimo 8 caracteres) para el punto de acceso **`XIAO-IR-Setup`**.

@@ -334,7 +334,9 @@
     subEl.appendChild(ipSpan);
 
     const wifiBadge = $("badgeWifi");
-    wifiBadge.textContent = s.apMode ? "AP Setup" : `WiFi ${s.rssi}dBm`;
+    wifiBadge.textContent = s.apMode
+      ? "AP Setup"
+      : (s.dualMode ? `Dual ${s.rssi}dBm` : `WiFi ${s.rssi}dBm`);
     wifiBadge.classList.toggle("ok", Boolean(s.wifiConnected));
     wifiBadge.classList.toggle("warn", Boolean(s.apMode));
 
@@ -351,6 +353,10 @@
     addKvRow(hwList, "Device ID", s.deviceId || "-", true);
     addKvRow(hwList, "MAC", s.mac || "-", true);
     addKvRow(hwList, "IP / Host", `${s.ip} (${s.hostname}.local)`, true);
+    const wifiModeLabel = s.dualMode
+      ? `Dual (STA + AP ${s.apIp || "192.168.4.1"})`
+      : (s.apMode ? `Solo AP (${s.ip})` : "WiFi cliente (STA)");
+    addKvRow(hwList, "Modo WiFi", wifiModeLabel, true);
     addKvRow(hwList, "Firmware", `v${s.version}`, true);
     addKvRow(hwList, "RAM libre", `${Math.round((s.freeHeap || 0) / 1024)} KB`, true);
     addKvRow(hwList, "Estado MQTT", s.mqttConnected ? "Conectado" : (s.mqttEnabled ? "Desconectado" : "Deshabilitado"), true);
@@ -738,11 +744,57 @@
     }
   }
 
+  function renderWifiScanResults(networks) {
+    const box = $("wifiScanBox");
+    const statusEl = $("wifiScanStatus");
+    const listEl = $("wifiScanList");
+    clearEl(listEl);
+    box.classList.remove("hidden");
+
+    if (!networks || networks.length === 0) {
+      statusEl.textContent = "No se encontraron redes de 2.4 GHz.";
+      return;
+    }
+
+    const currentSsid = $("cfgWifiSsid").value.trim();
+    statusEl.textContent = `${networks.length} redes encontradas (toca una para seleccionar)`;
+
+    for (const net of networks) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "wifi-net-btn";
+      if (currentSsid && net.ssid === currentSsid) {
+        btn.classList.add("selected");
+      }
+
+      const ssidSpan = document.createElement("span");
+      ssidSpan.className = "wifi-net-ssid";
+      ssidSpan.textContent = net.ssid;
+
+      const metaSpan = document.createElement("span");
+      metaSpan.className = "wifi-net-meta";
+      metaSpan.textContent = `${net.secure ? "WPA" : "Abierta"} · ${net.rssi} dBm`;
+
+      btn.appendChild(ssidSpan);
+      btn.appendChild(metaSpan);
+      btn.addEventListener("click", () => {
+        $("cfgWifiSsid").value = net.ssid;
+        box.classList.add("hidden");
+        showToast(`Red seleccionada: ${net.ssid}`);
+        if (net.secure) {
+          $("cfgWifiPass").focus();
+        }
+      });
+      listEl.appendChild(btn);
+    }
+  }
+
   async function loadConfig() {
     const cfg = await api("/api/config");
     $("cfgWifiSsid").value = cfg.wifiSsid || "";
     $("cfgWifiPass").value = "";
     $("cfgHostname").value = cfg.hostname || "xiao-ir";
+    $("cfgKeepAp").checked = Boolean(cfg.keepApEnabled);
     $("cfgIrInverted").checked = Boolean(cfg.irTxInverted);
     $("cfgMqttEnabled").checked = Boolean(cfg.mqttEnabled);
     $("cfgHaDiscovery").checked = cfg.haDiscovery !== false;
@@ -1059,6 +1111,24 @@
     });
 
     // Settings
+    $("btnScanWifi").addEventListener("click", () => withBusy($("btnScanWifi"), async () => {
+      const box = $("wifiScanBox");
+      const statusEl = $("wifiScanStatus");
+      const listEl = $("wifiScanList");
+      clearEl(listEl);
+      statusEl.textContent = "Escaneando redes de 2.4 GHz...";
+      box.classList.remove("hidden");
+      try {
+        const res = await api("/api/wifi/scan");
+        renderWifiScanResults(res.networks || []);
+      } catch (err) {
+        statusEl.textContent = `Error al escanear: ${err.message}`;
+      }
+    }));
+    $("btnCloseWifiScan").addEventListener("click", () => {
+      $("wifiScanBox").classList.add("hidden");
+    });
+
     $("configForm").addEventListener("submit", (e) => {
       e.preventDefault();
       return withBusy($("btnSaveConfig"), async () => {
@@ -1067,6 +1137,7 @@
             wifiSsid: $("cfgWifiSsid").value.trim(),
             wifiPass: $("cfgWifiPass").value,
             hostname: $("cfgHostname").value.trim() || "xiao-ir",
+            keepApEnabled: $("cfgKeepAp").checked,
             irTxInverted: $("cfgIrInverted").checked,
             mqttEnabled: $("cfgMqttEnabled").checked,
             haDiscovery: $("cfgHaDiscovery").checked,
